@@ -112,19 +112,34 @@ const mieiNumeri = generaArrayUnico(1, 50, 5);
         }
     }, 1000 ); 
 
-//6. CALCOLO I NUMERI INDOVINATI (quali e quanti)
-const indovinati = [];
 
-for (let i = 0; i < numeriUtente.length; i++) {
-    const n = numeriUtente[i];
+// 6. QUANDO INVIO IL FORM → leggo i numeri, confronto, mostro esito
+myForm.addEventListener("submit", function (event) {
+  event.preventDefault(); // evito il refresh della pagina
 
-    //se n è tra quelli giusti -e non l'ho già contato, lo aggiungo
-    if (indovinati.length > 0) {
-     myMessage.innerText = "Hai indovinato " + indovinati.length +
-                        " numeri: " + indovinati.join(", ");
-    } else {
-    myMessage.innerText = "Non hai indovinato nessun numero.";
+  // A) leggo i 5 numeri inseriti dall'utente e li salvo in un array
+  const numeriUtente = [];
+  for (let i = 0; i < myInputs.length; i++) {
+    const valoreLetto = Number(myInputs[i].value); // trasformo in numero
+    numeriUtente.push(valoreLetto);               // lo metto nell'array
+  }
+
+  // B) calcolo quali numeri sono stati indovinati (ordine NON importa)
+  const indovinati = [];
+  for (let i = 0; i < numeriUtente.length; i++) {
+    const numeroCorrente = numeriUtente[i];
+
+    // se è tra quelli corretti e non l'ho già contato, lo aggiungo
+    if (mieiNumeri.includes(numeroCorrente) && !indovinati.includes(numeroCorrente)) {
+      indovinati.push(numeroCorrente);
     }
-}
+  }
 
-
+   // C) OUTPUT semplice (un solo passaggio, if/else chiaro)
+  if (indovinati.length > 0) {
+    myMessage.innerText = "Hai indovinato " + indovinati.length +
+                          " numeri. Eccoli: " + indovinati.join(", ");
+  } else {
+    myMessage.innerText = "Non hai indovinato nessun numero.";
+  }
+});
