@@ -72,6 +72,7 @@ function generaArrayUnico(min, max, quantitaNumeri) {
 //  test
 console.log(generaArrayUnico(1, 50, 5));
 
+//************************************************************************* */  
 
 //4. AVVIO DEL GIOCO 
 const mieiNumeri = generaArrayUnico(1, 50, 5); 
@@ -79,9 +80,51 @@ const mieiNumeri = generaArrayUnico(1, 50, 5);
  //creo ciclo for per scorrere mieiNumeri (i 5 numeri generati) uno alla volta e trasformarli in <li> dentro la <ul>
  for (let i = 0; i < mieiNumeri.length; i++) {
 
-    const muovoLi = document.createElement("li"); //creo un <li>
+    const nuovoLi = document.createElement("li"); //creo un <li>
 
     nuovoLi.innerText = mieiNumeri [i]; //scrivo il numero dentro
-    
+
     myNumbersList.appendChild(nuovoLi); // aggiungo <li> alla <ul>
  }
+
+ //************************************************************************* */  
+
+ //5. COUNTDOWN : parte da 30 e va a 0, poi nasconde numeri e mostra il form
+    // A. preparo i secondi di partenza (30)
+    let seconds = 30;
+    myCountdown.innerText = seconds--;
+
+    // B. imposto l'intervallo in cui deve avvenire il conteggio
+    const intervalId = setInterval(function() {
+        
+        //C. SE sono alla fine
+        if (seconds === 0) {
+
+            //allora stampo messaggio finale e fermo l'esecuzione
+            myCountdown.innerText = "Tempo scaduto!";
+            clearInterval(intervalId); //stop al timer
+
+            // nascondo i numeri, mostro il form
+            myNumbersList.classList.add("d-none");
+            myForm.classList.remove("d-none");
+        } else {
+            myCountdown.innerText = seconds--;
+        }
+    }, 1000 ); 
+
+//6. CALCOLO I NUMERI INDOVINATI (quali e quanti)
+const indovinati = [];
+
+for (let i = 0; i < numeriUtente.length; i++) {
+    const n = numeriUtente[i];
+
+    //se n è tra quelli giusti -e non l'ho già contato, lo aggiungo
+    if (indovinati.length > 0) {
+     myMessage.innerText = "Hai indovinato " + indovinati.length +
+                        " numeri: " + indovinati.join(", ");
+    } else {
+    myMessage.innerText = "Non hai indovinato nessun numero.";
+    }
+}
+
+
