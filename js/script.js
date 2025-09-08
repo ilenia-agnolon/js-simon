@@ -4,7 +4,10 @@ Dopo 30 secondi i numeri scompaiono e appaiono invece 5 input in cui l'utente de
 Dopo che sono stati inseriti i 5 numeri, il software dice quanti e quali dei numeri da indovinare sono stati individuati.
 
 NOTA: non è importante l'ordine con cui l'utente inserisce i numeri, basta che ne indovini il più possibile.
-_____________________________________________________________________ */
+_____________________________________________________________________________________________________________________________________________
+_____________________________________________________________________________________________________________________________________________ */
+
+
 
 // 1. SELEZIONE ELEMENTI DAL DOM
     // prendo il box del countdown dove mostrerò i secondi che mancano
@@ -22,35 +25,45 @@ _____________________________________________________________________ */
     // prendo il messaggio per eventuali errori o feedback all’utente
     const myMessage = document.getElementById("message");
 
+//************************************************************************* */
 
-
-// funzione che genera un numero intero casuale in un range [min, max]
+// 2. funzione che genera un numero intero casuale in un range [min, max]
 function generaNumeri(min, max) {
     return Math.floor(Math.random() * (max - min + 1)) + min;
 }
     // test della funzione: stampo un numero random tra 1 e 50
     console.log(generaNumeri(1, 50));
-    
 
-// funzione che genera un array di tot numeri in un range
+//************************************************************************* */    
 
+// 3. funzione che genera un array di tot numeri in un range
+function generaArrayUnico(min, max, quantitaNumeri) {
 
-// mi creo un array vuoto di partenza
-
-
-// ciclo l'array creato FINO CHE è più corto di numberElements
-
-
-// genero un numero random in un range
+    // A. preparo un array vuoto di partenza dove inserire i numeri generati
+    let numeriGenerati = [];
 
 
-// verifico se nuovoNumero è già incluso nell'array creato
+        // B. ciclo l'array creato FINO CHE è più corto di numberElements
+        while (numeriGenerati.length < quantitaNumeri) {
 
 
-// SE NON è vero
+            // C. genero un numero random in un range (usando la funzione già scritta sopra)
+            const nuovoNumero = generaNumeri(min, max);
 
 
-// lo pusho nell'array creato
+                // D. verifico se nuovoNumero è già incluso nell'array creato
+                // E. SE NON è vero
+                if (!numeriGenerati.includes(nuovoNumero)) {
+
+                    // F. lo pusho nell'array creato
+                    numeriGenerati.push(nuovoNumero);
+
+                }
 
 
-// ritorno l'array creato
+        }
+
+                        // G. ritorno l'array creato
+                        return numeriGenerati;
+
+ }
