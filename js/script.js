@@ -6,7 +6,7 @@ Dopo che sono stati inseriti i 5 numeri, il software dice quanti e quali dei num
 NOTA: non è importante l'ordine con cui l'utente inserisce i numeri, basta che ne indovini il più possibile.
 _____________________________________________________________________ */
 
-// SELEZIONE ELEMENTI DAL DOM
+// 1. SELEZIONE ELEMENTI DAL DOM
     // prendo il box del countdown dove mostrerò i secondi che mancano
     const myCountdown = document.getElementById("countdown");
 
@@ -25,6 +25,12 @@ _____________________________________________________________________ */
 
 
 // funzione che genera un numero intero casuale in un range [min, max]
+function generaNumeri(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+    // test della funzione: stampo un numero random tra 1 e 50
+    console.log(generaNumeri(1, 50));
+    
 
 // funzione che genera un array di tot numeri in un range
 
