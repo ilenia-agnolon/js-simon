@@ -66,4 +66,8 @@ function generaArrayUnico(min, max, quantitaNumeri) {
                         // G. ritorno l'array creato
                         return numeriGenerati;
 
+
  }
+
+//  test
+console.log(generaArrayUnico(1, 50, 5));
