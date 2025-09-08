@@ -126,16 +126,18 @@ myForm.addEventListener("submit", function (event) {
 
   // B) calcolo quali numeri sono stati indovinati (ordine NON importa)
   const indovinati = [];
+
   for (let i = 0; i < numeriUtente.length; i++) {
     const numeroCorrente = numeriUtente[i];
 
     // se è tra quelli corretti e non l'ho già contato, lo aggiungo
-    if (mieiNumeri.includes(numeroCorrente) && !indovinati.includes(numeroCorrente)) {
+    if (mieiNumeri.includes(numeroCorrente)
+      && !indovinati.includes(numeroCorrente)) {
       indovinati.push(numeroCorrente);
     }
   }
 
-   // C) OUTPUT semplice (un solo passaggio, if/else chiaro)
+   // C) OUTPUT semplice
   if (indovinati.length > 0) {
     myMessage.innerText = "Hai indovinato " + indovinati.length +
                           " numeri. Eccoli: " + indovinati.join(", ");
