@@ -75,14 +75,14 @@ console.log(generaArrayUnico(1, 50, 5));
 //************************************************************************* */  
 
 //4. AVVIO DEL GIOCO 
-const mieiNumeri = generaArrayUnico(1, 50, 5); 
+const cinqueNumeriGenerati = generaArrayUnico(1, 50, 5); 
 
- //creo ciclo for per scorrere mieiNumeri (i 5 numeri generati) uno alla volta e trasformarli in <li> dentro la <ul>
- for (let i = 0; i < mieiNumeri.length; i++) {
+ //creo ciclo for per scorrere cinqueNumeriGenerati (i 5 numeri generati) uno alla volta e trasformarli in <li> dentro la <ul>
+ for (let i = 0; i < cinqueNumeriGenerati.length; i++) {
 
     const nuovoLi = document.createElement("li"); //creo un <li>
 
-    nuovoLi.innerText = mieiNumeri [i]; //scrivo il numero dentro
+    nuovoLi.innerText = cinqueNumeriGenerati [i]; //scrivo il numero dentro
 
     myNumbersList.appendChild(nuovoLi); // aggiungo <li> alla <ul>
  }
@@ -131,13 +131,13 @@ myForm.addEventListener("submit", function (event) {
     const numeroCorrente = numeriUtente[i];
 
     // se è tra quelli corretti e non l'ho già contato, lo aggiungo
-    if (mieiNumeri.includes(numeroCorrente)
+    if (cinqueNumeriGenerati.includes(numeroCorrente)
       && !indovinati.includes(numeroCorrente)) {
       indovinati.push(numeroCorrente);
     }
   }
 
-   // C) OUTPUT semplice
+   // C) OUTPUT 
   if (indovinati.length > 0) {
     myMessage.innerText = "Hai indovinato " + indovinati.length +
                           " numeri. Eccoli: " + indovinati.join(", ");
